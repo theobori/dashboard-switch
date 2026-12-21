@@ -52,12 +52,10 @@ be managed only by the `dashboard-switch' function.")
   "The current dashboard index. Don't edit this variable yourself, it must
 be managed only by the `dashboard-switch' function.")
 
-
 (defconst dashboard-switch--customization-symbols
   (mapcar #'car
 	  (custom-group-members 'dashboard nil))
   "Every dashboard customization symbols available.")
-
 
 (defun dashboard-switch--customizations-choice-type ()
   "Returns choice type for custom variables based on
@@ -112,19 +110,15 @@ associated to its value."
 		(error "The customization symbol %s is not allowed." customization-name))
 	      (customize-set-variable customization-symbol customization-value)))
 	  customizations))
-  (setq
-   dashboard-switch-name name
-   dashboard-switch--index (cl-position name dashboard-switch--names))
-  ;; refresh the current buffer if its name is `dashboard-buffer-name'
-  (when (string-equal dashboard-buffer-name
-		      (buffer-name (current-buffer)))
+  (setq dashboard-switch-name name
+	dashboard-switch--index (cl-position name dashboard-switch--names :test #'equal))
+  (when (string-equal dashboard-buffer-name (buffer-name (current-buffer)))
     (dashboard-refresh-buffer)))
 
 (defun dashboard-switch (name)
   "Switch to one of your declared dashboards associated to NAME."
-  (interactive (list
-		(completing-read (format-prompt "Select a dashboard" dashboard-switch--names)
-				 dashboard-switch--names nil t)))
+  (interactive (list (completing-read (format-prompt "Select a dashboard" dashboard-switch--names)
+				      dashboard-switch--names nil t)))
   (run-hooks 'dashboard-switch-before-hook)
   (dashboard--switch name)
   (run-hooks 'dashboard-switch-after-hook))
