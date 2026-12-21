@@ -4,6 +4,7 @@
 :END:
 
 [[https://github.com/theobori/dashboard-switch/actions/workflows/build-then-test.yml][https://github.com/theobori/dashboard-switch/actions/workflows/build-then-test.yml/badge.svg]]
+
 [[https://builtwithnix.org][https://builtwithnix.org/badge.svg]]
 
 dashboard-switch is a KISS Emacs package that allows you to switch between multiple dashboards defined according to the customizations in the [[https://github.com/emacs-dashboard/dashboard][dashboard]] package.
@@ -19,7 +20,7 @@ To use the project you need [[https://www.gnu.org/software/emacs/][Emacs]] with 
 :CUSTOM_ID: installation
 :END:
 
-I suggest you follow the instructions at https://telpa.theobori.cafe/ and continue reading this documentation. Otherwise, you can perform a manual installation, for example by following the steps at http://xahlee.info/emacs/emacs/emacs_installing_packages.html. Otherwise, feel free to use whichever installation method suits you best, I'm thinking specifically of [[https://github.com/radian-software/straight.el][straight.el]].
+I suggest you follow the instructions at https://telpa.theobori.cafe. Also, you can perform a manual installation, for example by following the steps at http://xahlee.info/emacs/emacs/emacs_installing_packages.html. Otherwise, feel free to use whichever installation method suits you best, I'm thinking specifically of [[https://github.com/radian-software/straight.el][straight.el]].
 
 ** How it works
 

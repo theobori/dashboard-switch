@@ -1,4 +1,4 @@
-;;; dashboard-switch.el --- Display DDNet player informations on Dashboard  -*- lexical-binding: t; -*-
+;;; dashboard-switch.el --- Switch between your dashboard configurations  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2026 Théo Bori
 
@@ -45,7 +45,7 @@ yourself, it must be managed only by the `dashboard-switch-dashboards'
 setter.")
 
 (defvar dashboard-switch-name nil
-  "The current dashbaord name. Don't edit this variable yourself, it must
+  "The current dashboard name. Don't edit this variable yourself, it must
 be managed only by the `dashboard-switch' function.")
 
 (defvar dashboard-switch--index 0
@@ -144,7 +144,7 @@ associated to its value."
   (dashboard-switch--nth (1+ dashboard-switch--index)))
 
 (defun dashboard-switch-previous ()
-  "Switch to the previous dashbaord, it is relative to
+  "Switch to the previous dashboard, it is relative to
 `dashboard-switch--index' and `dashboard-switch--names'."
   (interactive)
   (dashboard-switch--nth (1- dashboard-switch--index)))
