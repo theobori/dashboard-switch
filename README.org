@@ -1,0 +1,120 @@
+* Switch between your Emacs Dashboards
+:PROPERTIES:
+:CUSTOM_ID: emacs-dashboard-switch-integration
+:END:
+
+[[https://github.com/theobori/dashboard-switch/actions/workflows/build-then-test.yml][https://github.com/theobori/dashboard-switch/actions/workflows/build-then-test.yml/badge.svg]]
+[[https://builtwithnix.org][https://builtwithnix.org/badge.svg]]
+
+dashboard-switch is a KISS Emacs package that allows you to switch between multiple dashboards defined according to the customizations in the [[https://github.com/emacs-dashboard/dashboard][dashboard]] package.
+
+** Getting started
+:PROPERTIES:
+:CUSTOM_ID: getting-started
+:END:
+To use the project you need [[https://www.gnu.org/software/emacs/][Emacs]] with a version higher or equal than =30.1= and [[https://github.com/emacs-dashboard/dashboard][dashboard]].
+
+** Installation
+:PROPERTIES:
+:CUSTOM_ID: installation
+:END:
+
+I suggest you follow the instructions at https://telpa.theobori.cafe/ and continue reading this documentation. Otherwise, you can perform a manual installation, for example by following the steps at http://xahlee.info/emacs/emacs/emacs_installing_packages.html. Otherwise, feel free to use whichever installation method suits you best, I'm thinking specifically of [[https://github.com/radian-software/straight.el][straight.el]].
+
+** How it works
+
+The [[https://github.com/emacs-dashboard/dashboard][dashboard]] uses Emacs customizations to configure the dashboard. The =dashboard-switch= package builds on this and provides the =dashboard-switch-dashboards= customization, which is used to declare dashboard configurations.
+
+Then, when switching dashboards, the selected dashboard configuration will be loaded, and the customizations will be updated.
+
+** Interactive Functions
+
+The =dashboard-switch= package exposes the interactive functions described in this section.
+
+*** dashboard-switch
+
+This is the package's main function; it allows you to switch from one dashboard configuration to another. The dashboard buffer (=dashboard-buffer-name=) will automatically refresh if you switch while you are in it.
+
+*** dashboard-switch-random
+
+This function allows you to randomly switch to a dashboard configuration.
+
+*** dashboard-switch-next
+
+This function allows you to switch to the next dashboard configuration.
+
+*** dashboard-switch-previous
+
+This function allows you to switch to the previous dashboard configuration.
+
+** Customizations
+
+The =dashboard-switch= package exposes the customizations described in this section.
+
+*** dashboard-switch-before-hook
+
+This is a list of functions that run before a dashboard configuration switch. We could consider adding a function to reset all customizations before applying new ones.
+
+*** dashboard-switch-after-hook
+
+This is a list of functions that are run after a dashboard configuration switch.
+
+*** dashboard-switch-dashboards
+
+This is an association list, where the key is the name of a dashboard configuration and the value is an association list, where the key is the name of the dashboard customization and the value is its associated value.
+
+** Variables
+
+The =dashboard-switch= package exposes the variables described in this section.
+
+*** dashboard-switch-name
+
+This variable indicates the name of the dashboard configuration currently in use.
+
+** Usage
+:PROPERTIES:
+:CUSTOM_ID: usage
+:END:
+
+Here is a simple example of a complete configuration that includes the =dashboard= and =dashboard-switch= packages.
+
+#+begin_src emacs-lisp
+(defun my/dashboard-switch-before-function ()
+  "My function for the `dashboard-switch-before-hook' hook."
+  (message "Bye bye dashboard '%s'!" dashboard-switch-name))
+
+(defun my/dashboard-switch-after-function ()
+  "My function for the `dashboard-switch-after-hook' hook."
+  (message "Hello dashboard '%s'!" dashboard-switch-name))
+
+(use-package dashboard-switch
+  :after dashboard
+  :custom
+  (dashboard-switch-dashboards '(("my-dashboard-one"
+				(dashboard-banner-logo-title . "my-dashboard-one"))
+			       ("my-dashboard-two"
+				(dashboard-banner-logo-title . "my-dashboard-two")
+				(dashboard-center-content . nil))
+			       ("my-dashboard-three"
+				(dashboard-banner-logo-title . "my-dashboard-three")
+				(dashboard-center-content . t))))
+  :hook
+  ((dashboard-switch-before . my/dashboard-switch-before-function)
+   (dashboard-switch-after . my/dashboard-switch-after-function))
+  :config
+  (setq initial-buffer-choice (lambda ()
+			    (get-buffer-create "*dashboard*")
+			    (dashboard-switch-random)
+			    (dashboard-refresh-buffer))))
+
+(use-package dashboard
+  :custom
+  (dashboard-center-content t)
+  (dashboard-set-navigator t))
+#+end_src
+
+** Contribute
+:PROPERTIES:
+:CUSTOM_ID: contribute
+:END:
+If you want to help the project, you can follow the guidelines in [[./CONTRIBUTING.md][CONTRIBUTING.md]].
