@@ -48,6 +48,10 @@ This function allows you to switch to the next dashboard configuration.
 
 This function allows you to switch to the previous dashboard configuration.
 
+*** dashboard-switch-save-current
+
+This function allows you to save the current dashboard configuration into =dashboard-switch-dashboards=
+
 ** Customizations
 
 The =dashboard-switch= package exposes the customizations described in this section.

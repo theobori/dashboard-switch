@@ -123,6 +123,24 @@ associated to its value."
   (dashboard--switch name)
   (run-hooks 'dashboard-switch-after-hook))
 
+(defun dashboard-switch--get-current ()
+  "Returns a alist reprensenting the current dashboard configuration, as
+explained in `dashboard-switch-dashboards' docstring."
+  (let ((current))
+    (mapc (lambda (symbol)
+	    (when (boundp symbol)
+	      (push (cons symbol (symbol-value symbol)) current)))
+	  dashboard-switch--customization-symbols)
+    current))
+
+(defun dashboard-switch-save-current (name)
+  "Save the current dashboard configuration into
+`dashboard-switch-dashboards'."
+  (interactive (list (completing-read (format-prompt "Dashboard name" nil) nil)))
+  (customize-set-variable 'dashboard-switch-dashboards
+			  (append (assoc-delete-all name dashboard-switch-dashboards)
+				  (list (append (list name) (dashboard-switch--get-current))))))
+
 (defun dashboard-switch--nth (n)
   "Switch to the dashboard at index N, it is relative to
 `dashboard-switch--names'."
